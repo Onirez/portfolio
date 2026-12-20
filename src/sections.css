@@ -1,0 +1,659 @@
+.expertise-section,
+.workflow {
+  padding-block-start: var(--about-gap);
+}
+
+.expertise-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 1.15rem clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.expertise-intro h2,
+.workflow > h2 {
+  margin: 0;
+  font-size: var(--section-title-size);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.expertise-intro p,
+.expertise-item dd,
+.workflow-panels p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+  line-height: 1.55;
+}
+
+.expertise-intro p {
+  max-width: 24ch;
+  margin-block-start: 0.75rem;
+}
+
+.expertise-list {
+  margin: 0;
+  border-block-start: 1px solid var(--line);
+}
+
+.expertise-item {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.58fr) minmax(0, 1fr);
+  gap: 0.45rem 1.25rem;
+  align-items: baseline;
+  padding-block: clamp(0.8rem, 1.55vw, 1.2rem);
+  border-block-end: 1px solid var(--line);
+}
+
+.expertise-item dt {
+  font-size: clamp(1.1rem, 1.9vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.workflow-card {
+  display: grid;
+  gap: 0.55rem;
+  margin-block-start: var(--about-heading-gap);
+  padding: clamp(0.55rem, 1.3vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: clamp(1.1rem, 2.8vw, 2rem);
+  background: var(--card);
+}
+
+.workflow .process-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.workflow .process-tabs button {
+  display: flex;
+  min-width: 0;
+  min-height: 3.35rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: clamp(0.7rem, 2.4vw, 0.875rem);
+  font-weight: 700;
+  line-height: 1.18;
+  cursor: pointer;
+}
+
+.step-icon {
+  color: var(--muted);
+}
+
+.step-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workflow .process-tabs button:hover {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.workflow .process-tabs button[aria-selected="true"] {
+  border-color: var(--line);
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+  background: var(--panel);
+  background: color-mix(in srgb, var(--accent) 9%, var(--card));
+  color: var(--ink);
+}
+
+.workflow .process-tabs button[aria-selected="true"] .step-icon {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-ink);
+}
+
+.workflow-detail {
+  display: grid;
+  min-width: 0;
+  touch-action: pan-y pinch-zoom;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.6rem;
+  padding: clamp(0.825rem, 2.45vw, 1.7rem);
+  border: 1px solid var(--line);
+  border-radius: clamp(0.75rem, 1.8vw, 1.3rem);
+  background: radial-gradient(ellipse at 100% 0%, #eab98718, transparent 65%), var(--panel);
+}
+
+.workflow-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.workflow-position {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.workflow-progress {
+  display: block;
+  width: clamp(4rem, 21%, 8rem);
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.workflow-progress-fill {
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--step-progress, 0.2));
+  transform-origin: left center;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.workflow-panels {
+  display: grid;
+  min-width: 0;
+  min-height: 7rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+}
+
+/* All steps share one cell so the tallest one sets the panel height. */
+.workflow-panels [role="tabpanel"] {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: 0.45rem;
+  padding-block: 0.25rem;
+}
+
+.workflow-panels [role="tabpanel"][hidden] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.workflow-panels [role="tabpanel"] > h3 {
+  max-width: 25ch;
+  margin: 0;
+  font-size: clamp(1.55rem, 3.15vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.workflow-panels p {
+  max-width: 44ch;
+}
+
+.workflow-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block-start: 0.35rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.workflow-navigation button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.workflow-navigation .workflow-next {
+  padding-inline: 0.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-ink);
+}
+
+.workflow-navigation button[aria-disabled="true"] {
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.workflow-navigation button:not([aria-disabled="true"]):hover {
+  background: var(--card);
+}
+
+.workflow-navigation .workflow-next:not([aria-disabled="true"]):hover {
+  background: var(--ink);
+}
+
+.workflow-previous .icon {
+  rotate: 90deg;
+}
+
+.workflow-next .icon {
+  rotate: -90deg;
+}
+
+@media (min-width: 46rem) {
+  .workflow-card {
+    grid-template-columns: minmax(0, 0.56fr) minmax(0, 1.44fr);
+  }
+
+  .workflow .process-tabs {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+  }
+
+  .workflow .process-tabs button {
+    display: grid;
+    min-height: 2.75rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.7rem;
+    padding-inline: 0.65rem;
+    text-align: start;
+  }
+
+  .workflow .process-tabs button::after {
+    width: 0.32rem;
+    height: 0.32rem;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    content: '';
+  }
+
+  .workflow .process-tabs button[aria-selected="true"]::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-card {
+    --step-change-transition: 120ms ease-in-out 35ms;
+  }
+
+  .workflow .process-tabs button,
+  .workflow .process-tabs .step-icon {
+    transition:
+      background-color var(--step-change-transition),
+      color var(--step-change-transition),
+      border-color var(--step-change-transition);
+  }
+
+  .workflow .process-tabs button::after {
+    transition: opacity var(--step-change-transition);
+  }
+
+  .workflow-progress-fill {
+    transition: transform var(--step-change-transition);
+  }
+
+  .workflow-panels [role="tabpanel"] {
+    transition: opacity var(--step-change-transition);
+  }
+
+  .workflow-panels [role="tabpanel"][hidden] {
+    transition: opacity 60ms ease-in, visibility 0s linear 60ms;
+  }
+}
+
+.contact-section {
+  padding-block: var(--section-gap) clamp(2rem, 5vw, 4rem);
+}
+
+.contact-card {
+  --contact-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3.25rem);
+  align-items: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  overflow: hidden;
+  border: 1px solid #71523d;
+  border-radius: clamp(1.1rem, 2.8vw, 2rem);
+  background:
+    radial-gradient(ellipse at 83% 92%, #76503485, transparent 57%),
+    linear-gradient(128deg, #251c17, #302118);
+  color: var(--ink);
+}
+
+.contact-content h2 {
+  margin: 0;
+  font-size: clamp(3rem, 8.1vw, 7.5rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.08em;
+}
+
+.contact-intro {
+  max-width: 36ch;
+  margin: clamp(0.85rem, 2vw, 1.4rem) 0 0;
+  color: #dbc5b5;
+  font-size: clamp(0.96rem, 1.6vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-block-start: clamp(1.1rem, 2.6vw, 1.8rem);
+}
+
+.contact-link,
+.contact-copy {
+  display: inline-flex;
+  min-height: 2.75rem;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #96745e;
+  border-radius: 999px;
+  font-size: clamp(0.84rem, 1.5vw, 0.96rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.contact-link {
+  justify-content: space-between;
+  padding-inline: 1rem 0.42rem;
+  border-color: transparent;
+  background-color: var(--ink);
+  background-image: linear-gradient(112deg, transparent 30%, #fff8 49%, transparent 68%);
+  background-position: 100% 0;
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  color: var(--on-ink);
+}
+
+.contact-email-address {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-arrow {
+  display: grid;
+  width: 1.9rem;
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #48261919;
+}
+
+.contact-link:is(:hover, :focus-visible) {
+  background-color: #f3c798;
+  background-position: 0 0;
+}
+
+.contact-copy {
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.contact-copy:hover {
+  border-color: var(--accent);
+  background-color: #edb88716;
+}
+
+.contact-copy[hidden] {
+  display: none;
+}
+
+.contact-card :is(.contact-link, .contact-copy):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.contact-status {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.contact-art {
+  display: grid;
+  width: min(100%, 24rem);
+  justify-self: center;
+  aspect-ratio: 1.25;
+  align-items: end;
+  padding: 0 9% 9%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.contact-envelope {
+  --letter-raised: translateY(-0.9rem) rotate(3deg);
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.75;
+  transform: rotate(5deg);
+  border-radius: 0.65rem;
+  background: #8d5b3e;
+  box-shadow: 0 1.4rem 2.6rem #100a0866;
+}
+
+.contact-envelope::after {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  border: 1px solid #dfaa81;
+  border-radius: inherit;
+  background:
+    linear-gradient(155deg, #d6a17a 49%, transparent 50%) left / 51% 100% no-repeat,
+    linear-gradient(205deg, #b8815b 49%, transparent 50%) right / 51% 100% no-repeat,
+    linear-gradient(150deg, #a76e50, #ce9870);
+  content: '';
+}
+
+.contact-envelope-toggle {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: none;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  touch-action: manipulation;
+}
+
+.contact-envelope-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.contact-letter-slot {
+  position: absolute;
+  inset: auto 7% 46%;
+  height: 100%;
+  transform: rotate(-10deg);
+}
+
+.contact-letter {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 6% 10.5%;
+  border: 1px solid #f4d2a9;
+  border-radius: 0.55rem;
+  background: linear-gradient(150deg, #f8dfbf, #d9a780);
+  box-shadow: 0 0.35rem 1rem #2d1a1460;
+  color: #39251c;
+}
+
+.contact-letter::after {
+  position: absolute;
+  inset: 10% 5% auto auto;
+  width: 20%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 5px, #905a3f66 6px 7px, transparent 8px 11px);
+  mask-image: linear-gradient(150deg, #000 35%, transparent 80%);
+  content: '';
+}
+
+.contact-signature {
+  font-size: clamp(1.75rem, 4.75vw, 4.1rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.085em;
+}
+
+.contact-signature span {
+  margin-inline-start: 0.08em;
+  color: #905434;
+  font-size: 0.62em;
+  vertical-align: top;
+}
+
+.contact-origin {
+  margin-block-start: 0.35em;
+  font-size: clamp(0.65rem, 1.1vw, 0.83rem);
+  font-weight: 700;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .contact-envelope-toggle:not([hidden]) {
+    display: block;
+  }
+
+  .contact-envelope-toggle[aria-pressed="true"] + .contact-letter-slot .contact-letter {
+    transform: var(--letter-raised);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-letter {
+    transition: transform 650ms var(--contact-ease);
+  }
+
+  .contact-link {
+    transition: background-color 220ms ease, background-position 650ms var(--contact-ease);
+  }
+
+  .contact-copy {
+    transition: background-color 220ms ease, border-color 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .contact-envelope:hover .contact-letter {
+      transform: var(--letter-raised);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .contact-art {
+      animation: contact-art-reveal ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    @keyframes contact-art-reveal {
+      from {
+        opacity: 0.7;
+        translate: 0 0.75rem;
+      }
+    }
+  }
+}
+
+.portfolio-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.65rem 1.1rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.portfolio-footer-inner small {
+  font-size: inherit;
+}
+
+.portfolio-footer-inner a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  gap: 0.4em;
+  align-items: center;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.portfolio-footer-inner a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 52rem) {
+  .expertise-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 38rem) {
+  .expertise-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .contact-actions {
+    gap: 0.4rem 0.35rem;
+  }
+
+  .contact-link {
+    gap: 0.55rem;
+    padding-inline-start: 0.8rem;
+  }
+
+  .contact-copy {
+    padding-inline: 0.6rem;
+  }
+
+  .contact-art {
+    width: min(100%, 16rem);
+    padding-inline: 5%;
+  }
+
+  .contact-signature {
+    font-size: clamp(1.9rem, 8vw, 2.7rem);
+  }
+}
