@@ -27,6 +27,8 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
 
@@ -610,6 +612,14 @@ img {
 @media (max-width: 28rem) {
   :root {
     --header-height: 4rem;
+  }
+
+  .playlist-card, .map-card {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+
+  .map-card a {
+    white-space: nowrap;
   }
 
   .header-inner {
